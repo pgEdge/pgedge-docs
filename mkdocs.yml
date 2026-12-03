@@ -13,7 +13,7 @@ extra_css:
 extra_javascript:
   # Pulled from control-plane repo for install page
   # Note: Must update version when control-plane latest version changes
-  - /control-plane/v0-11/scripts/generate-stack.js
+  - /control-plane/v1-0/scripts/generate-stack.js
   - javascripts/tabs-dropdown.js
   - javascripts/org-stars.js
   - javascripts/version-selector.js
@@ -649,6 +649,7 @@ nav:
     - Development: '!import https://github.com/pgEdge/spock.git?branch=v5_STABLE'
 
   - Control Plane:
+    - v1.0: '!import https://github.com/pgEdge/control-plane.git?branch=release/v1.0.0'
     - v0.11: '!import https://github.com/pgEdge/control-plane.git?branch=release/v0.11.0'
     - v0.10: '!import https://github.com/pgEdge/control-plane.git?branch=release/v0.10.1'
     - v0.9: '!import https://github.com/pgEdge/control-plane.git?branch=release/v0.9.0'
