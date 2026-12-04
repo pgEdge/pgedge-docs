@@ -789,6 +789,7 @@ nav:
     - Development: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgstatmonitormaster'
 
   - pldebugger:
+    - v1.11: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pldebugger111'
     - v1.10: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pldebugger110'
     - v1.9: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pldebugger19'
     - Development: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pldebuggermaster'
