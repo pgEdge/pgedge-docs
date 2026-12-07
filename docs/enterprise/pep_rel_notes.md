@@ -1,5 +1,17 @@
 # pgEdge Enterprise Postgres Release Notes
 
+## 12/04/2026
+
+* Component updates:
+    * Control Plane v1.0.0
+    * pldebugger 1.11 (PG 16, 17, 18, 19) 
+      
+## 11/25/2026
+
+* Component updates:
+    * Spock 5.0.15 (PG 16, 17, 18, 19)
+    * pgedge-ai-kb v1.0.3
+
 ## 11/19/2026
 
 * Postgres version update: pgEdge Enterprise Postgres 19.0 GA
