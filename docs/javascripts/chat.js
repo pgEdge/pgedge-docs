@@ -1111,10 +1111,13 @@
          * input; a table needs a header row followed by a separator row such
          * as |---|:---:|. Each table is stored in `tablesHtml` and replaced in
          * the output by a placeholder, which renderMarkdown() restores. The
-         * placeholder uses a private-use character that escaped text from a
-         * response will not contain.
+         * placeholder uses a private-use character, which is first removed
+         * from the text so that a response cannot forge a placeholder.
          */
         renderTablesAsHtml(text, tablesHtml) {
+            // Drop any private-use placeholder character from the response,
+            // so that it cannot forge a table placeholder
+            text = text.replace(/\uE000/g, '');
             // Split on unescaped pipes outside inline code spans, so that
             // e.g. `a || b` in a cell stays in one piece
             const splitRow = (line) => {
@@ -1187,9 +1190,11 @@
                 return specs.delimiters > 0 && specs.every(spec => /^:?-+:?$/.test(spec));
             };
             // GFM only treats the lines as a table when the header and
-            // separator have the same number of columns
+            // separator have the same number of columns, and never takes a
+            // heading or code fence as the header row, even with a pipe in it
             const isTableStart = (idx) =>
                 idx + 1 < lines.length &&
+                !isBlockStart(lines[idx]) &&
                 isRow(lines[idx]) &&
                 isSeparator(lines[idx + 1]) &&
                 splitRow(lines[idx]).length === splitRow(lines[idx + 1]).length;
