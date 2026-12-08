@@ -673,6 +673,7 @@ nav:
   # Latest version first, older versions next, development (main branch) last
   - pgEdge Postgres MCP Server:
     - v1.2.0-beta1: '!import https://github.com/pgEdge/pgedge-postgres-mcp.git?branch=v1.2.0-beta1'
+    - v1.2.0: '!import https://github.com/pgEdge/pgedge-postgres-mcp.git?branch=v1.2.0'
     - v1.1.0: '!import https://github.com/pgEdge/pgedge-postgres-mcp.git?branch=v1.1.0'
     - v1.0.0: '!import https://github.com/pgEdge/pgedge-postgres-mcp?branch=v1.0.0'
     - Development: '!import https://github.com/pgEdge/pgedge-postgres-mcp?branch=main'
@@ -720,6 +721,7 @@ nav:
     - Development: '!import https://github.com/pgEdge/pgedge-mcp-bridge?branch=main'
 
   - pgedge-cli:
+    - v0.6.0-beta.2: '!import https://github.com/pgEdge/pgedge-cli.git?branch=v0.6.0-beta.2'
     - v0.5.0-beta.3: '!import https://github.com/pgEdge/pgedge-cli?branch=v0.5.0-beta.3'
     - Development: '!import https://github.com/pgEdge/pgedge-cli?branch=main'
 
