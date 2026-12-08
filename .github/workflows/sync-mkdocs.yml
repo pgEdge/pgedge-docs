@@ -1087,7 +1087,7 @@ jobs:
 
               block    = text[block_start:block_end]
               new_line = f"    - {label}: '!import {git_url}?branch={ref}'"
-              new_ver  = version_key(label.lstrip('v'))
+              new_ver  = release_key(label)
 
               base_url = git_url[:-4] if git_url.endswith('.git') else git_url
               commented_re = re.compile(
@@ -1105,10 +1105,12 @@ jobs:
               entry_re = re.compile(r'(?m)^    - v([\d][^:]*): ')
               entries  = list(entry_re.finditer(block))
 
-              # Insert before the first existing entry with a lower version
+              # Insert before the first existing entry with a lower version.
+              # release_key, not version_key: a GA release must rank above its
+              # own pre-releases (v1.0.0 above v1.0.0-beta4).
               insert_before = None
               for e in entries:
-                  if version_key(e.group(1)) < new_ver:
+                  if release_key(e.group(1)) < new_ver:
                       insert_before = block_start + e.start()
                       break
 

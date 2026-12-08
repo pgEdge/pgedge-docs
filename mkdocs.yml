@@ -630,8 +630,8 @@ nav:
     - Development: '!import https://github.com/pgEdge/snowflake.git?branch=main'
 
   - ColdFront:
-    - v1.0.0-beta4: '!import https://github.com/pgEdge/coldfront.git?branch=v1.0.0-beta4'
     - v1.0.0: '!import https://github.com/pgEdge/coldfront.git?branch=v1.0.0'
+    - v1.0.0-beta4: '!import https://github.com/pgEdge/coldfront.git?branch=v1.0.0-beta4'
     - Development: '!import https://github.com/pgEdge/coldfront.git?branch=main'
 
   - Spock v6:
@@ -673,8 +673,8 @@ nav:
   # Each version is imported separately to enable version navigation
   # Latest version first, older versions next, development (main branch) last
   - pgEdge Postgres MCP Server:
-    - v1.2.0-beta1: '!import https://github.com/pgEdge/pgedge-postgres-mcp.git?branch=v1.2.0-beta1'
     - v1.2.0: '!import https://github.com/pgEdge/pgedge-postgres-mcp.git?branch=v1.2.0'
+    - v1.2.0-beta1: '!import https://github.com/pgEdge/pgedge-postgres-mcp.git?branch=v1.2.0-beta1'
     - v1.1.0: '!import https://github.com/pgEdge/pgedge-postgres-mcp.git?branch=v1.1.0'
     - v1.0.0: '!import https://github.com/pgEdge/pgedge-postgres-mcp?branch=v1.0.0'
     - Development: '!import https://github.com/pgEdge/pgedge-postgres-mcp?branch=main'
