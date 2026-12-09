@@ -101,7 +101,8 @@ In production, set `pgEdge.clusterSpec.imageName` in your pgEdge Helm values to
 a full image reference with an immutable tag, such as
 `ghcr.io/pgedge/pgedge-postgres:18.7-spock5.0.15-standard-1`, so every instance
 runs the same image and updates happen only when you choose. To apply an
-update, change the image reference and run `helm upgrade`. The operator then
+update, change the image reference, including any per-node
+`clusterSpec.imageName` overrides, and run `helm upgrade`. The operator then
 performs a rolling update, as described in
 [How High Availability Works](#how-high-availability-works).
 The Postgres upgrade guide in
