@@ -630,7 +630,7 @@ nav:
     - Development: '!import https://github.com/pgEdge/snowflake.git?branch=main'
 
   - ColdFront:
-    - v1.0.0: '!import https://github.com/pgEdge/coldfront.git?branch=v1.0.0'
+    - v1.0.0: '!import https://github.com/pgEdge/coldfront.git?branch=main'
     - v1.0.0-beta4: '!import https://github.com/pgEdge/coldfront.git?branch=v1.0.0-beta4'
     - Development: '!import https://github.com/pgEdge/coldfront.git?branch=main'
 
