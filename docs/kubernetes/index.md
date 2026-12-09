@@ -55,11 +55,14 @@ instance with standby instances and handles failover automatically. Across
 regions, Spock replicates changes so that every region stays writable, even
 when another region is unavailable.
 
-The two layers work together during routine maintenance. When you apply a
-Postgres minor upgrade or drain a Kubernetes node, the operator updates the
-standby instances first and then switches over to a new primary. Spock copies
-its replication slots to the standby instances, so replication continues after
-the switchover once those copies are ready, and the other regions keep
+The two layers work together during routine maintenance. Before you drain a
+Kubernetes node that runs the primary instance, the operator switches over to a
+standby instance. When you apply a Postgres minor upgrade, the operator updates
+the standby instances first and then updates the primary. By default, it
+restarts the primary in place; set `primaryUpdateMethod` to `switchover` in the
+cluster specification to switch over to an updated standby instead. Spock
+copies its replication slots to the standby instances, so replication continues
+after a switchover once those copies are ready, and the other regions keep
 accepting writes throughout.
 
 !!! note "Multi-region writes and conflicts"
@@ -94,11 +97,13 @@ release line. See
 [Image Tags](../container-images/postgres-images.md#image-tags) for the full
 format.
 
-In production, set `clusterSpec.imageName` in your pgEdge Helm values to an
-immutable tag, so every instance runs the same image and updates happen only
-when you choose. To apply an update, change the tag and run `helm upgrade`. The
-operator updates the standby instances first and then switches over to a new
-primary, as described in [How High Availability Works](#how-high-availability-works).
+In production, set `pgEdge.clusterSpec.imageName` in your pgEdge Helm values to
+a full image reference with an immutable tag, such as
+`ghcr.io/pgedge/pgedge-postgres:18.7-spock5.0.15-standard-1`, so every instance
+runs the same image and updates happen only when you choose. To apply an
+update, change the image reference and run `helm upgrade`. The operator then
+performs a rolling update, as described in
+[How High Availability Works](#how-high-availability-works).
 The Postgres upgrade guide in
 the [pgEdge Helm documentation](../pgedge-helm/index.md) covers minor and major
 version upgrades.

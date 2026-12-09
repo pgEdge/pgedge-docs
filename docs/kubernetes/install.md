@@ -41,12 +41,14 @@ latest patch release unless you have a specific reason not to.
     so the chart and manifest for a release keep referencing the build they
     shipped with. To run a newer build, check the available tags in the
     [pgEdge Container Registry](https://github.com/pgEdge/pgedge-cnpg-dist/pkgs/container/cloudnative-pg)
-    and set the image tag yourself. With Helm, set `image.tag`, replacing
-    `1.30.2-2` with the build you want to run:
+    and set the image tag yourself. With Helm, set `image.tag` and keep the
+    chart version you already run, replacing `1.30.2-2` with the build you
+    want to run:
 
     ```bash
     helm upgrade cnpg pgedge/cloudnative-pg \
       --namespace cnpg-system \
+      --version 0.29.2 \
       --reuse-values \
       --set image.tag=1.30.2-2
     ```
@@ -111,20 +113,24 @@ Alternatively, download charts directly from
 
 ```bash
 curl -LO https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.29.2/cloudnative-pg-0.29.2.tgz
-helm install cnpg cloudnative-pg-0.29.2.tgz \
-  --namespace cnpg-system \
-  --create-namespace
 ```
 
-Each chart release is signed with GPG. To verify a downloaded chart before you
-install it, download the pgEdge public key into a keyring file and the
-provenance file attached to the same release, and then verify the chart against
-that keyring:
+Each chart release is signed with GPG. Before you install the chart, download
+the pgEdge public key into a keyring file and the provenance file attached to
+the same release, and then verify the chart against that keyring:
 
 ```bash
 curl -sL https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.29.2/pubkey.asc | gpg --dearmor > pgedge.gpg
 curl -LO https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.29.2/cloudnative-pg-0.29.2.tgz.prov
 helm verify --keyring pgedge.gpg cloudnative-pg-0.29.2.tgz
+```
+
+After the verification succeeds, install the chart:
+
+```bash
+helm install cnpg cloudnative-pg-0.29.2.tgz \
+  --namespace cnpg-system \
+  --create-namespace
 ```
 
 ## Verifying the Installation
