@@ -1,5 +1,14 @@
 # pgEdge Enterprise Postgres Release Notes
 
+## 12/09/2026
+
+* pgEdge ColdFront 1.0.0 GA
+      
+## 12/08/2026
+
+* Component updates:
+    * pgEdge Postgres MCP Server and Natural Language Agent 1.2.0
+ 
 ## 12/04/2026
 
 * Component updates:
