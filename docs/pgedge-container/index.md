@@ -1,21 +1,23 @@
-# pgEdge Container
+# Containers & Kubernetes
 
-pgEdge provides container images and Kubernetes tooling for deploying pgEdge
-Enterprise Postgres in containerized environments.
+pgEdge provides container images and Kubernetes® tooling for running pgEdge
+Enterprise Postgres and other pgEdge components in containerized environments.
 
 ## pgEdge Enterprise Postgres for Kubernetes
 
-Deploy and manage pgEdge Enterprise Postgres on Kubernetes using pgEdge's
-supported distribution of the CloudNativePG operator.
+Run Postgres across one or more Kubernetes clusters, with every region able to
+accept writes. pgEdge Enterprise Postgres for Kubernetes combines pgEdge
+Enterprise Postgres images, the pgEdge Helm chart, and pgEdge's distribution of
+the CloudNativePG™ operator.
 
-The Kubernetes deployment features:
+pgEdge Enterprise Postgres for Kubernetes includes:
 
-- helm charts and manifests for deploying the operator.
-- a kubectl plugin for cluster management.
-- validated compatibility with pgEdge Enterprise Postgres images.
+- single-region deployments with standby instances and automatic failover.
+- multi-region deployments with Spock active-active replication.
+- deployments that span separate Kubernetes clusters.
 - commercial support from pgEdge.
 
-[Get started with pgEdge Enterprise Postgres on Kubernetes](../kubernetes/index.md)
+[Get started with pgEdge Enterprise Postgres for Kubernetes](../kubernetes/index.md)
 
 ## pgEdge Container Registry
 
@@ -30,15 +32,7 @@ The Container Registry features:
 
 [Browse the pgEdge Container Registry](../container-images/index.md)
 
-## pgEdge Helm
+---
 
-Deploy pgEdge Enterprise Postgres clusters on Kubernetes using the pgEdge Helm
-chart.
-
-The Helm chart features:
-
-- single-chart deployment of PostgreSQL clusters.
-- built-in Spock replication configuration.
-- flexible storage and resource configuration.
-
-[Learn more about pgEdge Helm](../pgedge-helm/index.md)
+The CloudNativePG™ name and logos are trademarks of The Linux Foundation.
+Kubernetes® is a registered trademark of The Linux Foundation.

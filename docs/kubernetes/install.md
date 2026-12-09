@@ -1,7 +1,7 @@
-# Installation
+# Installing the Operator
 
-This page covers how to install the CloudNativePG operator for use with pgEdge
-Enterprise Postgres.
+This page covers how to install pgEdge's distribution of the CloudNativePG™
+operator for use with pgEdge Enterprise Postgres for Kubernetes.
 
 ## Prerequisites
 
@@ -16,16 +16,46 @@ Before installing, ensure you have:
 
 pgEdge currently distributes the following CloudNativePG operator versions:
 
-| Manifest Version | Helm Chart Version | Upstream Release           |
-| ---------------- | ------------------ | -------------------------- |
-| v1.30.0          | 0.29.0             | [CloudNativePG v1.30.0][1] |
-| v1.29.1          | 0.28.3             | [CloudNativePG v1.29.1][2] |
+| Operator Version | Helm Chart Version | Manifest Version | Upstream Release           |
+| ---------------- | ------------------ | ---------------- | -------------------------- |
+| 1.30.2           | 0.29.2             | v1.30.2          | [CloudNativePG v1.30.2][1] |
 
-[1]: https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.30.0
-[2]: https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.29.1
+[1]: https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.30.2
 
-You can install CloudNativePG using Helm (recommended), Kubernetes manifests, or
-using the GitHub Release artifacts.
+Earlier patch releases remain available in the
+[manifests directory](https://github.com/pgEdge/pgedge-cnpg-dist/tree/main/manifests/cloudnative-pg)
+and from `helm search repo pgedge/cloudnative-pg --versions`. Install the
+latest patch release unless you have a specific reason not to.
+
+!!! note "pgEdge build numbers in image tags"
+
+    Starting with CloudNativePG 1.30.2, pgEdge operator images carry a pgEdge
+    build number after the upstream version, for example
+    `ghcr.io/pgedge/cloudnative-pg:1.30.2-1`. Build numbers let pgEdge rebuild
+    an image from the same upstream release to deliver security fixes, such as
+    a newer Go toolchain release, without waiting for a new upstream release.
+    Each rebuild receives the next build number, and an existing tag is never
+    overwritten.
+
+    pgEdge does not publish a new Helm chart or manifest for a rebuilt image,
+    so the chart and manifest for a release keep referencing the build they
+    shipped with. To run a newer build, check the available tags in the
+    [pgEdge Container Registry](https://github.com/pgEdge/pgedge-cnpg-dist/pkgs/container/cloudnative-pg)
+    and set the image tag yourself. With Helm, set `image.tag`, replacing
+    `1.30.2-2` with the build you want to run:
+
+    ```bash
+    helm upgrade cnpg pgedge/cloudnative-pg \
+      --namespace cnpg-system \
+      --reuse-values \
+      --set image.tag=1.30.2-2
+    ```
+
+    With manifests, change the operator image tag in the manifest before you
+    apply it.
+
+You can install CloudNativePG using Helm (recommended), Kubernetes manifests,
+or the GitHub Release artifacts.
 
 ### Using Helm (Recommended)
 
@@ -36,7 +66,7 @@ The following charts are available from the pgEdge Helm repository:
 | Chart                        | Description                |
 | ---------------------------- | -------------------------- |
 | `pgedge/cloudnative-pg`      | CloudNativePG operator     |
-| `pgedge/pgedge`              | pgEdge Helm Chart          |
+| `pgedge/pgedge`              | pgEdge Helm chart for Postgres clusters |
 | `pgedge/plugin-barman-cloud` | Barman Cloud backup plugin |
 
 Add the pgEdge Helm chart repository:
@@ -60,7 +90,7 @@ To install a specific version of the operator:
 helm install cnpg pgedge/cloudnative-pg \
   --namespace cnpg-system \
   --create-namespace \
-  --version 0.29.0
+  --version 0.29.2
 ```
 
 ### Using Manifests
@@ -69,7 +99,7 @@ For a quick installation without Helm, apply the manifest directly:
 
 ```bash
 kubectl apply --server-side -f \
-  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.30.0/cnpg-1.30.0.yaml
+  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.30.2/cnpg-1.30.2.yaml
 ```
 
 This installs the operator in the `cnpg-system` namespace.
@@ -80,10 +110,21 @@ Alternatively, download charts directly from
 [GitHub Releases](https://github.com/pgEdge/pgedge-cnpg-dist/releases):
 
 ```bash
-curl -LO https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.29.0/cloudnative-pg-0.29.0.tgz
-helm install cnpg cloudnative-pg-0.29.0.tgz \
+curl -LO https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.29.2/cloudnative-pg-0.29.2.tgz
+helm install cnpg cloudnative-pg-0.29.2.tgz \
   --namespace cnpg-system \
   --create-namespace
+```
+
+Each chart release is signed with GPG. To verify a downloaded chart before you
+install it, download the pgEdge public key into a keyring file and the
+provenance file attached to the same release, and then verify the chart against
+that keyring:
+
+```bash
+curl -sL https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.29.2/pubkey.asc | gpg --dearmor > pgedge.gpg
+curl -LO https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.29.2/cloudnative-pg-0.29.2.tgz.prov
+helm verify --keyring pgedge.gpg cloudnative-pg-0.29.2.tgz
 ```
 
 ## Verifying the Installation
@@ -103,19 +144,20 @@ cnpg-controller-manager   1/1     1            1           1m
 
 ## Installing the Barman Cloud Plugin
 
-The Barman Cloud plugin is an optional add-on that adds backup and restore
-capabilities to CloudNativePG clusters via the CNPG-I plugin interface. Install
-it alongside the operator when you want cluster backups.
+The Barman Cloud plugin adds backup, restore, and WAL archiving to
+CloudNativePG clusters through the CNPG-I plugin interface. pgEdge Enterprise
+Postgres images do not include Barman, so the plugin is required if you want
+backups or WAL archiving.
 
 pgEdge currently distributes the following plugin versions:
 
-| Chart Version | App Version    |
+| Chart Version | Plugin Version |
 | ------------- | -------------- |
-| 0.7.0         | [v0.13.0][b1]  |
-| 0.6.0         | [v0.12.0][b2]  |
+| 0.9.0         | [v0.16.0][b1]  |
+| 0.8.1         | [v0.15.1][b2]  |
 
-[b1]: https://github.com/cloudnative-pg/plugin-barman-cloud/releases/tag/v0.13.0
-[b2]: https://github.com/cloudnative-pg/plugin-barman-cloud/releases/tag/v0.12.0
+[b1]: https://github.com/cloudnative-pg/plugin-barman-cloud/releases/tag/v0.16.0
+[b2]: https://github.com/cloudnative-pg/plugin-barman-cloud/releases/tag/v0.15.1
 
 ### Prerequisites
 
@@ -139,7 +181,7 @@ To install a specific version:
 ```bash
 helm install plugin-barman-cloud pgedge/plugin-barman-cloud \
   --namespace cnpg-system \
-  --version 0.7.0
+  --version 0.9.0
 ```
 
 Verify the deployment:
@@ -154,7 +196,7 @@ Apply the plugin manifest:
 
 ```bash
 kubectl apply --server-side -f \
-  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/plugin-barman-cloud/v0.13.0/manifest.yaml
+  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/plugin-barman-cloud/v0.16.0/manifest.yaml
 ```
 
 Verify the deployment:
@@ -163,7 +205,9 @@ Verify the deployment:
 kubectl rollout status deployment -n cnpg-system barman-cloud
 ```
 
-For configuration and cluster wiring, see the pgEdge
+To configure backups for a pgEdge cluster, see the backup guide in the
+[pgEdge Helm documentation](../pgedge-helm/index.md). For plugin reference
+information, see the
 [Barman Cloud plugin documentation](https://docs.pgedge.com/barman-cloud-plugin/).
 
 ## Installing the kubectl Plugin
@@ -210,7 +254,7 @@ kubectl cnpg backup my-cluster
 ```
 
 For complete plugin documentation, see the
-[CloudNativePG kubectl Plugin docs](https://docs.pgedge.com/cloudnativepg/kubectl-plugin/).
+[CloudNativePG kubectl Plugin docs](https://docs.pgedge.com/cloudnativepg/v1-30/kubectl-plugin/).
 
 ## High Availability
 
@@ -229,14 +273,14 @@ helm install cnpg pgedge/cloudnative-pg \
 
 ## Next Steps
 
-- [Create your first PostgreSQL cluster](https://docs.pgedge.com/cloudnativepg/quickstart/)
-- [Configure backups](https://docs.pgedge.com/cloudnativepg/backup/)
-- [Set up monitoring](https://docs.pgedge.com/cloudnativepg/monitoring/)
+- [Create your first PostgreSQL cluster](https://docs.pgedge.com/cloudnativepg/v1-30/quickstart/)
+- [Configure backups](https://docs.pgedge.com/cloudnativepg/v1-30/backup/)
+- [Set up monitoring](https://docs.pgedge.com/cloudnativepg/v1-30/monitoring/)
 
 ## Resources
 
 - [pgEdge CloudNativePG documentation](https://docs.pgedge.com/cloudnativepg/)
 - [pgEdge Barman Cloud plugin documentation](https://docs.pgedge.com/barman-cloud-plugin/)
-- [pgEdge Enterprise Postgres for Kubernetes GitHub Repository](https://github.com/pgEdge/pgedge-cnpg-dist)
+- [pgEdge distribution of CloudNativePG on GitHub](https://github.com/pgEdge/pgedge-cnpg-dist)
 - [pgEdge Krew Index](https://github.com/pgEdge/krew-index)
-- [CloudNativePG Installation Docs](https://docs.pgedge.com/cloudnativepg/installation_upgrade/)
+- [CloudNativePG Installation Docs](https://docs.pgedge.com/cloudnativepg/v1-30/installation_upgrade/)
