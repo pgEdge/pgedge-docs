@@ -19,6 +19,13 @@ pgEdge Enterprise Postgres for Kubernetes includes:
 
 [Get started with pgEdge Enterprise Postgres for Kubernetes](../kubernetes/index.md)
 
+## pgEdge Helm
+
+Deploy pgEdge Enterprise Postgres clusters on Kubernetes with the pgEdge Helm
+chart, which configures Spock replication between nodes for you.
+
+[Learn more about pgEdge Helm](../pgedge-helm/index.md)
+
 ## pgEdge Container Registry
 
 Access pgEdge container images from the pgEdge Container Registry, including

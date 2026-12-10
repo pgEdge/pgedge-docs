@@ -82,18 +82,21 @@ switchover. Applications should handle reconnection automatically.
 
 For large deployments, spread updates across clusters to reduce resource impact:
 
-| Environment Variable      | Description                    | Default   |
+| Setting                   | Description                    | Default   |
 | ------------------------- | ------------------------------ | --------- |
 | `CLUSTERS_ROLLOUT_DELAY`  | Delay between cluster rollouts | 0 seconds |
 | `INSTANCES_ROLLOUT_DELAY` | Delay between instance updates | 0 seconds |
 
-Configure these in the operator deployment:
+Set these in the operator configuration, in seconds. With Helm, the chart
+stores them in the operator's config map and restarts the operator to apply
+them. Use `--set-string`, because config map values must be strings:
 
 ```bash
 helm upgrade cnpg pgedge/cloudnative-pg \
   --namespace cnpg-system \
-  --set env.CLUSTERS_ROLLOUT_DELAY=30 \
-  --set env.INSTANCES_ROLLOUT_DELAY=10
+  --reuse-values \
+  --set-string config.data.CLUSTERS_ROLLOUT_DELAY=30 \
+  --set-string config.data.INSTANCES_ROLLOUT_DELAY=10
 ```
 
 ## Version Compatibility

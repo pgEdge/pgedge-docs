@@ -83,10 +83,9 @@ pgEdge publishes updated images for:
 
 Each image is built from pinned, tested versions of pgEdge Enterprise Postgres
 packages for both amd64 and arm64. pgEdge tests the images with an automated
-suite that checks Postgres, the image entry points, and key extensions; scans
-them for vulnerabilities with [Trivy](https://trivy.dev/); and signs each image
-with [Sigstore](https://www.sigstore.dev/) cosign before any tag points to it.
-The [changelog](https://github.com/pgEdge/postgres-images/blob/main/CHANGELOG.md)
+test suite, scans them for vulnerabilities, and signs each image with
+[Sigstore](https://www.sigstore.dev/) cosign. The
+[changelog](https://github.com/pgEdge/postgres-images/blob/main/CHANGELOG.md)
 lists what changed in each release.
 
 Every image has an immutable tag, such as `18.7-spock5.0.15-standard-1`. The
@@ -188,22 +187,17 @@ versions 16, 17, and 18.
 ## Building and Testing
 
 pgEdge builds the operator images from upstream release tags without changing
-the source code, using a newer Go toolchain release that includes security
-fixes to the Go standard library. The Helm charts, manifests, and
-`kubectl cnpg` plugin that pgEdge distributes default to images in
-`ghcr.io/pgedge/`. pgEdge scans the images with [Trivy](https://trivy.dev/) and
-signs each Helm chart release with GPG. Images carry a pgEdge build number,
-such as `1.30.2-1`, and an existing tag is never overwritten.
+the source code, and rebuilds them as needed to include security fixes. The
+Helm charts, manifests, and `kubectl cnpg` plugin that pgEdge distributes
+default to pgEdge-built operator images in `ghcr.io/pgedge/`. pgEdge scans the
+images for vulnerabilities and signs each Helm chart release with GPG. Images
+carry a pgEdge build number, such as `1.30.2-1`, and an existing tag is never
+overwritten.
 
-Every change to the distribution runs automated tests on every supported
-operator and Kubernetes version. The tests include:
-
-- the upstream CloudNativePG end-to-end test suite, run with pgEdge Enterprise
-  Postgres images, excluding tests that need infrastructure the test
-  environment does not provide.
-- the [pgEdge Helm](../pgedge-helm/index.md) integration test suite.
-- an admission policy on every test cluster that blocks Postgres clusters that
-  specify an image other than a pgEdge Enterprise Postgres image.
+As part of its QA process, pgEdge tests each release against the supported
+operator and Kubernetes versions, using pgEdge Enterprise Postgres images. The
+tests include the upstream CloudNativePG end-to-end tests and the
+[pgEdge Helm](../pgedge-helm/index.md) integration tests.
 
 The build workflows, tests, and version matrix are public in the
 [pgedge-cnpg-dist](https://github.com/pgEdge/pgedge-cnpg-dist) repository.

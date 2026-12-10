@@ -32,10 +32,9 @@ latest patch release unless you have a specific reason not to.
     Starting with CloudNativePG 1.30.2, pgEdge operator images carry a pgEdge
     build number after the upstream version, for example
     `ghcr.io/pgedge/cloudnative-pg:1.30.2-1`. Build numbers let pgEdge rebuild
-    an image from the same upstream release to deliver security fixes, such as
-    a newer Go toolchain release, without waiting for a new upstream release.
-    Each rebuild receives the next build number, and an existing tag is never
-    overwritten.
+    an image from the same upstream release to deliver security fixes without
+    waiting for a new upstream release. Each rebuild receives the next build
+    number, and an existing tag is never overwritten.
 
     pgEdge does not publish a new Helm chart or manifest for a rebuilt image,
     so the chart and manifest for a release keep referencing the build they
