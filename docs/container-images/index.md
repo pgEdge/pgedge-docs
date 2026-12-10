@@ -70,4 +70,5 @@ Select from the pgEdge images listed below for your containerized deployments.
 | Image | Description | Source |
 |-------|-------------|--------|
 | `ghcr.io/pgedge/ace` | Active Consistency Engine for distributed PostgreSQL | [pgEdge/ace](https://github.com/pgEdge/ace) |
-| `ghcr.io/pgedge/postgrest` | RESTful API server for PostgreSQL | [pgEdge/postgrest-images](https://github.com/pgEdge/postgrest-images) |
+| `ghcr.io/pgedge/postgrest` | pgEdge build of PostgREST, a RESTful API server for PostgreSQL | [PostgREST/postgrest](https://github.com/PostgREST/postgrest) |
+| `ghcr.io/pgedge/radar-analyst` | pgEdge Radar Analyst, which analyzes Radar diagnostic archives | [pgEdge/radar-analyst](https://github.com/pgEdge/radar-analyst) |

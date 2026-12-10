@@ -331,11 +331,11 @@ hide:
     <a href="control-plane/" class="card-link">View Documentation →</a>
   </div>
 
-  <!-- Containers -->
+  <!-- Containers & Kubernetes -->
   <div class="card">
     <div class="card-header">
       <div class="card-title-row">
-        <h3>Containers</h3>
+        <h3>Containers &amp; Kubernetes</h3>
         <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" />
           <path d="M10 21.9V14L2.1 9.1" />
@@ -345,8 +345,8 @@ hide:
         </svg>
       </div>
     </div>
-    <p class="card-description">Helm + CloudNativePG deployments.</p>
-    <a href="pgedge-container/" class="card-link">View Documentation →</a>
+    <p class="card-description">Helm + CloudNativePG, from one region to many.</p>
+    <a href="kubernetes/" class="card-link">View Documentation →</a>
   </div>
 
   <!-- pgEdge Starfleet -->
@@ -493,8 +493,16 @@ hide:
       </li>
       <li class="ext-divider"></li>
       <li>
-        <a href="pgedge-container/"><strong>Containers</strong></a>
-        <span class="ext-desc">Deploy pgEdge Enterprise Postgres on Kubernetes with Helm and CloudNativePG</span>
+        <a href="kubernetes/"><strong>pgEdge Enterprise Postgres for Kubernetes</strong></a>
+        <span class="ext-desc">Run pgEdge Enterprise Postgres across one or more Kubernetes clusters with CloudNativePG</span>
+      </li>
+      <li>
+        <a href="pgedge-helm/"><strong>pgEdge Helm</strong></a>
+        <span class="ext-desc">Helm chart for single-region and multi-region active-active deployments</span>
+      </li>
+      <li>
+        <a href="container-images/"><strong>pgEdge Container Registry</strong></a>
+        <span class="ext-desc">Postgres, AI Toolkit, and tool images for amd64 and arm64</span>
       </li>
       <li class="ext-divider"></li>
       <li>

@@ -1,7 +1,7 @@
-# Upgrading
+# Upgrading the Operator
 
-This page covers how to upgrade the CloudNativePG operator and your PostgreSQL
-clusters.
+This page covers how to upgrade pgEdge's distribution of the CloudNativePG™
+operator and your PostgreSQL clusters.
 
 ## Upgrade Process Overview
 
@@ -16,7 +16,7 @@ Upgrading CloudNativePG involves two steps:
 !!! warning "Review Release Notes"
 
     Always review the
-    [CloudNativePG release notes](https://docs.pgedge.com/cloudnativepg/release_notes/) before
+    [CloudNativePG release notes](https://docs.pgedge.com/cloudnativepg/v1-30/release_notes/) before
     upgrading. Some versions may have specific requirements or breaking changes.
 
 Before upgrading, complete the following pre-upgrade checklist:
@@ -24,6 +24,13 @@ Before upgrading, complete the following pre-upgrade checklist:
 - Review the release notes for the target version.
 - Verify your Kubernetes version is supported (see
   [Version Support](index.md#version-support-matrix)).
+- If you run a minor version that has reached end of life, upgrade one minor
+  version at a time until you reach a supported version. The Helm charts and
+  manifests for earlier minor versions remain available in the
+  [pgedge-cnpg-dist](https://github.com/pgEdge/pgedge-cnpg-dist) repository,
+  and the
+  [upstream release notes](https://github.com/cloudnative-pg/cloudnative-pg/releases)
+  describe each minor upgrade.
 - Ensure all PostgreSQL clusters are healthy.
 - Plan for brief application reconnection during primary switchover.
 
@@ -43,7 +50,7 @@ To upgrade to a specific version:
 ```bash
 helm upgrade cnpg pgedge/cloudnative-pg \
   --namespace cnpg-system \
-  --version 0.29.0
+  --version 0.29.2
 ```
 
 ### Using Manifests
@@ -52,7 +59,7 @@ Apply the new manifest version:
 
 ```bash
 kubectl apply --server-side -f \
-  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.30.0/cnpg-1.30.0.yaml
+  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.30.2/cnpg-1.30.2.yaml
 ```
 
 ## PostgreSQL Cluster Updates
@@ -75,18 +82,21 @@ switchover. Applications should handle reconnection automatically.
 
 For large deployments, spread updates across clusters to reduce resource impact:
 
-| Environment Variable      | Description                    | Default   |
+| Setting                   | Description                    | Default   |
 | ------------------------- | ------------------------------ | --------- |
 | `CLUSTERS_ROLLOUT_DELAY`  | Delay between cluster rollouts | 0 seconds |
 | `INSTANCES_ROLLOUT_DELAY` | Delay between instance updates | 0 seconds |
 
-Configure these in the operator deployment:
+Set these in the operator configuration, in seconds. With Helm, the chart
+stores them in the operator's config map and restarts the operator to apply
+them. Use `--set-string`, because config map values must be strings:
 
 ```bash
 helm upgrade cnpg pgedge/cloudnative-pg \
   --namespace cnpg-system \
-  --set env.CLUSTERS_ROLLOUT_DELAY=30 \
-  --set env.INSTANCES_ROLLOUT_DELAY=10
+  --reuse-values \
+  --set-string config.data.CLUSTERS_ROLLOUT_DELAY=30 \
+  --set-string config.data.INSTANCES_ROLLOUT_DELAY=10
 ```
 
 ## Version Compatibility
@@ -124,15 +134,16 @@ helm rollback cnpg --namespace cnpg-system
 
 ### Manifest Rollback
 
-Apply the previous manifest version:
+Apply the manifest for the version you upgraded from, replacing `<VERSION>`
+with that version:
 
 ```bash
 kubectl apply --server-side -f \
-  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.29.1/cnpg-1.29.1.yaml
+  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v<VERSION>/cnpg-<VERSION>.yaml
 ```
 
 ## Resources
 
 - [pgEdge CloudNativePG documentation](https://docs.pgedge.com/cloudnativepg/)
-- [CloudNativePG Upgrade Docs](https://docs.pgedge.com/cloudnativepg/installation_upgrade/)
-- [CloudNativePG Release Notes](https://docs.pgedge.com/cloudnativepg/release_notes/)
+- [CloudNativePG Upgrade Docs](https://docs.pgedge.com/cloudnativepg/v1-30/installation_upgrade/)
+- [CloudNativePG Release Notes](https://docs.pgedge.com/cloudnativepg/v1-30/release_notes/)

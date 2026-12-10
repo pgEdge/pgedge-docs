@@ -97,6 +97,10 @@ jobs:
               # Each release is ~770 files; only the newest is kept to stay
               # under the 20,000-file cap.
               'pgAdmin 4': {'group': 'product', 'max': 1},
+              # Only upstream-supported minor lines are published; 1.29 and
+              # earlier are EOL. Raise this to 2 when 1.31 is released, since
+              # it overlaps with 1.30 until 1.30 reaches EOL.
+              'CloudNativePG': {'group': 'product', 'max': 1},
           }
 
           # ── Helpers ───────────────────────────────────────────────────────

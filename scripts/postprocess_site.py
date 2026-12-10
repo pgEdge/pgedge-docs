@@ -64,6 +64,8 @@ RETIRED_VERSIONS = {
     'ace/v1-4-2': 'ace/v1-8-0',
     'ace/v1-4-1': 'ace/v1-8-0',
     'ace/v1-4-0': 'ace/v1-8-0',
+    'cloudnativepg/v1-29': 'cloudnativepg/v1-30',
+    'cloudnativepg/v1-28': 'cloudnativepg/v1-30',
     'coldfront/v1-0-0-beta2': 'coldfront/v1-0-0-beta3',
     'coldfront/v1-0-0-beta1': 'coldfront/v1-0-0-beta3',
     'control-plane/v0-7': 'control-plane/v0-8',

@@ -3,6 +3,8 @@ pgedge-docs-venv/
 .venv/
 # Built by build.sh when ENGINE=zensical; see requirements-zensical.txt
 .venv-zensical/
+# Built by build.sh from requirements.txt
+.venv-docs/
 .claude/settings.local.json
 .claude/plans/
 .claude/specs/

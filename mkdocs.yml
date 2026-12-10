@@ -269,8 +269,13 @@ extra:
       - title: Ansible
         url: ansible/
       - hr: true
-      - title: Containers
-        url: pgedge-container/
+      - heading: "Containers & Kubernetes"
+      - title: pgEdge Enterprise Postgres for Kubernetes
+        url: kubernetes/
+      - title: pgEdge Helm
+        url: pgedge-helm/
+      - title: pgEdge Container Registry
+        url: container-images/
       - hr: true
       - title: pgEdge Starfleet
         url: pgedge-starfleet/
@@ -584,16 +589,17 @@ nav:
 
   - pgEdge Starfleet: '!import https://github.com/pgEdge/pgedge-starfleet-docs.git?branch=main'
 
-  - pgEdge Container:
+  - Containers & Kubernetes:
     - Overview: pgedge-container/index.md
     - pgEdge Enterprise Postgres for Kubernetes:
       - Overview: kubernetes/index.md
-      - Installation: kubernetes/install.md
-      - Upgrading: kubernetes/upgrade.md
+      - Installing the Operator: kubernetes/install.md
+      - Upgrading the Operator: kubernetes/upgrade.md
+      # Links out to the versioned pgEdge Helm docset (its own nav section)
+      - pgEdge Helm: pgedge-container/helm.md
     - pgEdge Container Registry:
       - Overview: container-images/index.md
       - pgEdge Enterprise Postgres Images: container-images/postgres-images.md
-    - pgEdge Helm: pgedge-container/helm.md
 
   # Pinned to latest release - this should be updated when a new release is cut
   # Macro variables under extra also need to be updated, if changed
@@ -846,8 +852,6 @@ nav:
 
   - CloudNativePG:
     - v1.30: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=cnpg130'
-    - v1.29: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=cnpg129'
-    - v1.28: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=cnpg128'
     - Development: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=cnpgmaster'
 
   - Barman Cloud Plugin:
