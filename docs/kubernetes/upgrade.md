@@ -22,8 +22,10 @@ Upgrading CloudNativePG involves two steps:
 Before upgrading, complete the following pre-upgrade checklist:
 
 - Review the release notes for the target version.
-- Verify your Kubernetes version is supported (see
-  [Version Support](index.md#version-support-matrix)).
+- Verify your Kubernetes version is supported by the target version (see
+  [Version Support](index.md#version-support-matrix)). Operator 1.31 requires
+  Kubernetes 1.35 or later, so upgrade Kubernetes 1.34 clusters before you
+  upgrade the operator to 1.31.
 - If you run a minor version that has reached end of life, upgrade one minor
   version at a time until you reach a supported version. The Helm charts and
   manifests for earlier minor versions remain available in the
@@ -50,7 +52,21 @@ To upgrade to a specific version:
 ```bash
 helm upgrade cnpg pgedge/cloudnative-pg \
   --namespace cnpg-system \
-  --version 0.29.2
+  --version 0.30.0
+```
+
+If you set `image.tag` to run a rebuilt operator image, Helm keeps that
+override when you upgrade, so the operator stays on the old build. Set
+`image.tag` to a build of the target release, and use
+`--reset-then-reuse-values` (Helm 3.14 or later) to keep your other values.
+Replace `1.31.0-1` with the build you want to run:
+
+```bash
+helm upgrade cnpg pgedge/cloudnative-pg \
+  --namespace cnpg-system \
+  --version 0.30.0 \
+  --reset-then-reuse-values \
+  --set image.tag=1.31.0-1
 ```
 
 ### Using Manifests
@@ -59,7 +75,7 @@ Apply the new manifest version:
 
 ```bash
 kubectl apply --server-side -f \
-  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.30.2/cnpg-1.30.2.yaml
+  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.31.0/cnpg-1.31.0.yaml
 ```
 
 ## PostgreSQL Cluster Updates
@@ -89,11 +105,14 @@ For large deployments, spread updates across clusters to reduce resource impact:
 
 Set these in the operator configuration, in seconds. With Helm, the chart
 stores them in the operator's config map and restarts the operator to apply
-them. Use `--set-string`, because config map values must be strings:
+them. Use `--set-string`, because config map values must be strings, and set
+`--version` to the chart version you already run so the command doesn't also
+upgrade the operator. Replace `0.30.0` with your installed chart version:
 
 ```bash
 helm upgrade cnpg pgedge/cloudnative-pg \
   --namespace cnpg-system \
+  --version 0.30.0 \
   --reuse-values \
   --set-string config.data.CLUSTERS_ROLLOUT_DELAY=30 \
   --set-string config.data.INSTANCES_ROLLOUT_DELAY=10
@@ -102,8 +121,8 @@ helm upgrade cnpg pgedge/cloudnative-pg \
 ## Version Compatibility
 
 CloudNativePG follows semantic versioning. Compatibility is guaranteed within
-the same minor series (patch releases only). Minor-level upgrades (e.g., 1.29 →
-1.30) can introduce behavior or breaking changes. pgEdge recommends upgrading
+the same minor series (patch releases only). Minor-level upgrades (e.g., 1.30 →
+1.31) can introduce behavior or breaking changes. pgEdge recommends upgrading
 sequentially through each minor version rather than skipping releases. Always
 review the release notes and intermediate minor upgrade instructions before
 upgrading.
