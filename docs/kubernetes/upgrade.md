@@ -50,7 +50,7 @@ To upgrade to a specific version:
 ```bash
 helm upgrade cnpg pgedge/cloudnative-pg \
   --namespace cnpg-system \
-  --version 0.29.2
+  --version 0.30.0
 ```
 
 ### Using Manifests
@@ -59,7 +59,7 @@ Apply the new manifest version:
 
 ```bash
 kubectl apply --server-side -f \
-  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.30.2/cnpg-1.30.2.yaml
+  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.31.0/cnpg-1.31.0.yaml
 ```
 
 ## PostgreSQL Cluster Updates
@@ -102,8 +102,8 @@ helm upgrade cnpg pgedge/cloudnative-pg \
 ## Version Compatibility
 
 CloudNativePG follows semantic versioning. Compatibility is guaranteed within
-the same minor series (patch releases only). Minor-level upgrades (e.g., 1.29 →
-1.30) can introduce behavior or breaking changes. pgEdge recommends upgrading
+the same minor series (patch releases only). Minor-level upgrades (e.g., 1.30 →
+1.31) can introduce behavior or breaking changes. pgEdge recommends upgrading
 sequentially through each minor version rather than skipping releases. Always
 review the release notes and intermediate minor upgrade instructions before
 upgrading.

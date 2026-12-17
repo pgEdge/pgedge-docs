@@ -166,11 +166,12 @@ in the [pgEdge Helm documentation](../pgedge-helm/index.md).
 The following table shows the Kubernetes versions that each supported
 CloudNativePG version supports:
 
-| CloudNativePG Version | Kubernetes 1.34 | Kubernetes 1.35 | Kubernetes 1.36 |
-| --------------------- | --------------- | --------------- | --------------- |
-| 1.30.x                | Yes             | Yes             | Yes             |
+| CloudNativePG Version | Kubernetes 1.34 | Kubernetes 1.35 | Kubernetes 1.36 | Kubernetes 1.37 |
+| --------------------- | --------------- | --------------- | --------------- | --------------- |
+| 1.31.x                | No              | Yes             | Yes             | Yes             |
+| 1.30.x                | Yes             | Yes             | Yes             | No              |
 
-The latest supported release is 1.30.2. See
+The latest supported release is 1.31.0. See
 [Installing the Operator](install.md#installation-methods) for the Helm chart
 and manifest versions that install it.
 
@@ -191,7 +192,7 @@ the source code, and rebuilds them as needed to include security fixes. The
 Helm charts, manifests, and `kubectl cnpg` plugin that pgEdge distributes
 default to pgEdge-built operator images in `ghcr.io/pgedge/`. pgEdge scans the
 images for vulnerabilities and signs each Helm chart release with GPG. Images
-carry a pgEdge build number, such as `1.30.2-1`, and an existing tag is never
+carry a pgEdge build number, such as `1.31.0-1`, and an existing tag is never
 overwritten.
 
 As part of its QA process, pgEdge tests each release against the supported

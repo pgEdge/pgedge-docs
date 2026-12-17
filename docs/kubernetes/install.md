@@ -18,9 +18,14 @@ pgEdge currently distributes the following CloudNativePG operator versions:
 
 | Operator Version | Helm Chart Version | Manifest Version | Upstream Release           |
 | ---------------- | ------------------ | ---------------- | -------------------------- |
-| 1.30.2           | 0.29.2             | v1.30.2          | [CloudNativePG v1.30.2][1] |
+| 1.31.0           | 0.30.0             | v1.31.0          | [CloudNativePG v1.31.0][1] |
+| 1.30.3           | None               | v1.30.3          | [CloudNativePG v1.30.3][2] |
 
-[1]: https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.30.2
+[1]: https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.31.0
+[2]: https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.30.3
+
+No Helm chart ships operator 1.30.3, so install it from the manifest. The
+latest chart for the 1.30 series is 0.29.2, which installs operator 1.30.2.
 
 Earlier patch releases remain available in the
 [manifests directory](https://github.com/pgEdge/pgedge-cnpg-dist/tree/main/manifests/cloudnative-pg)
@@ -41,15 +46,15 @@ latest patch release unless you have a specific reason not to.
     shipped with. To run a newer build, check the available tags in the
     [pgEdge Container Registry](https://github.com/pgEdge/pgedge-cnpg-dist/pkgs/container/cloudnative-pg)
     and set the image tag yourself. With Helm, set `image.tag` and keep the
-    chart version you already run, replacing `1.30.2-2` with the build you
+    chart version you already run, replacing `1.31.0-2` with the build you
     want to run:
 
     ```bash
     helm upgrade cnpg pgedge/cloudnative-pg \
       --namespace cnpg-system \
-      --version 0.29.2 \
+      --version 0.30.0 \
       --reuse-values \
-      --set image.tag=1.30.2-2
+      --set image.tag=1.31.0-2
     ```
 
     With manifests, change the operator image tag in the manifest before you
@@ -91,7 +96,7 @@ To install a specific version of the operator:
 helm install cnpg pgedge/cloudnative-pg \
   --namespace cnpg-system \
   --create-namespace \
-  --version 0.29.2
+  --version 0.30.0
 ```
 
 ### Using Manifests
@@ -100,7 +105,7 @@ For a quick installation without Helm, apply the manifest directly:
 
 ```bash
 kubectl apply --server-side -f \
-  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.30.2/cnpg-1.30.2.yaml
+  https://raw.githubusercontent.com/pgEdge/pgedge-cnpg-dist/main/manifests/cloudnative-pg/v1.31.0/cnpg-1.31.0.yaml
 ```
 
 This installs the operator in the `cnpg-system` namespace.
@@ -111,7 +116,7 @@ Alternatively, download charts directly from
 [GitHub Releases](https://github.com/pgEdge/pgedge-cnpg-dist/releases):
 
 ```bash
-curl -LO https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.29.2/cloudnative-pg-0.29.2.tgz
+curl -LO https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.30.0/cloudnative-pg-0.30.0.tgz
 ```
 
 Each chart release is signed with GPG. Before you install the chart, download
@@ -119,15 +124,15 @@ the pgEdge public key into a keyring file and the provenance file attached to
 the same release, and then verify the chart against that keyring:
 
 ```bash
-curl -sL https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.29.2/pubkey.asc | gpg --dearmor > pgedge.gpg
-curl -LO https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.29.2/cloudnative-pg-0.29.2.tgz.prov
-helm verify --keyring pgedge.gpg cloudnative-pg-0.29.2.tgz
+curl -sL https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.30.0/pubkey.asc | gpg --dearmor > pgedge.gpg
+curl -LO https://github.com/pgEdge/pgedge-cnpg-dist/releases/download/cloudnative-pg-v0.30.0/cloudnative-pg-0.30.0.tgz.prov
+helm verify --keyring pgedge.gpg cloudnative-pg-0.30.0.tgz
 ```
 
 After the verification succeeds, install the chart:
 
 ```bash
-helm install cnpg cloudnative-pg-0.29.2.tgz \
+helm install cnpg cloudnative-pg-0.30.0.tgz \
   --namespace cnpg-system \
   --create-namespace
 ```
