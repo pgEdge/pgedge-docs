@@ -171,7 +171,8 @@ CloudNativePG version supports:
 | 1.31.x                | No              | Yes             | Yes             | Yes             |
 | 1.30.x                | Yes             | Yes             | Yes             | No              |
 
-The latest supported release is 1.31.0. See
+The latest supported release is 1.31.0, which requires Kubernetes 1.35 or
+later. On Kubernetes 1.34, use a 1.30 release. See
 [Installing the Operator](install.md#installation-methods) for the Helm chart
 and manifest versions that install it.
 

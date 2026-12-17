@@ -24,8 +24,10 @@ pgEdge currently distributes the following CloudNativePG operator versions:
 [1]: https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.31.0
 [2]: https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.30.3
 
-No Helm chart ships operator 1.30.3, so install it from the manifest. The
-latest chart for the 1.30 series is 0.29.2, which installs operator 1.30.2.
+Operator 1.31 requires Kubernetes 1.35 or later. The default commands on this
+page install 1.31.0, so on Kubernetes 1.34 install a 1.30 release instead:
+either the v1.30.3 manifest, or chart 0.29.2, which installs operator 1.30.2.
+No Helm chart ships operator 1.30.3.
 
 Earlier patch releases remain available in the
 [manifests directory](https://github.com/pgEdge/pgedge-cnpg-dist/tree/main/manifests/cloudnative-pg)
@@ -46,8 +48,8 @@ latest patch release unless you have a specific reason not to.
     shipped with. To run a newer build, check the available tags in the
     [pgEdge Container Registry](https://github.com/pgEdge/pgedge-cnpg-dist/pkgs/container/cloudnative-pg)
     and set the image tag yourself. With Helm, set `image.tag` and keep the
-    chart version you already run, replacing `1.31.0-2` with the build you
-    want to run:
+    chart version you already run. In this example, replace `0.30.0` with your
+    installed chart version and `1.31.0-2` with the build you want to run:
 
     ```bash
     helm upgrade cnpg pgedge/cloudnative-pg \

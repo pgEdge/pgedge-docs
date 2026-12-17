@@ -22,8 +22,10 @@ Upgrading CloudNativePG involves two steps:
 Before upgrading, complete the following pre-upgrade checklist:
 
 - Review the release notes for the target version.
-- Verify your Kubernetes version is supported (see
-  [Version Support](index.md#version-support-matrix)).
+- Verify your Kubernetes version is supported by the target version (see
+  [Version Support](index.md#version-support-matrix)). Operator 1.31 requires
+  Kubernetes 1.35 or later, so upgrade Kubernetes 1.34 clusters before you
+  upgrade the operator to 1.31.
 - If you run a minor version that has reached end of life, upgrade one minor
   version at a time until you reach a supported version. The Helm charts and
   manifests for earlier minor versions remain available in the
