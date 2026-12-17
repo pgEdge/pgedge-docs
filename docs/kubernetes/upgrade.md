@@ -55,6 +55,20 @@ helm upgrade cnpg pgedge/cloudnative-pg \
   --version 0.30.0
 ```
 
+If you set `image.tag` to run a rebuilt operator image, Helm keeps that
+override when you upgrade, so the operator stays on the old build. Set
+`image.tag` to a build of the target release, and use
+`--reset-then-reuse-values` (Helm 3.14 or later) to keep your other values.
+Replace `1.31.0-1` with the build you want to run:
+
+```bash
+helm upgrade cnpg pgedge/cloudnative-pg \
+  --namespace cnpg-system \
+  --version 0.30.0 \
+  --reset-then-reuse-values \
+  --set image.tag=1.31.0-1
+```
+
 ### Using Manifests
 
 Apply the new manifest version:
@@ -91,11 +105,14 @@ For large deployments, spread updates across clusters to reduce resource impact:
 
 Set these in the operator configuration, in seconds. With Helm, the chart
 stores them in the operator's config map and restarts the operator to apply
-them. Use `--set-string`, because config map values must be strings:
+them. Use `--set-string`, because config map values must be strings, and set
+`--version` to the chart version you already run so the command doesn't also
+upgrade the operator. Replace `0.30.0` with your installed chart version:
 
 ```bash
 helm upgrade cnpg pgedge/cloudnative-pg \
   --namespace cnpg-system \
+  --version 0.30.0 \
   --reuse-values \
   --set-string config.data.CLUSTERS_ROLLOUT_DELAY=30 \
   --set-string config.data.INSTANCES_ROLLOUT_DELAY=10
