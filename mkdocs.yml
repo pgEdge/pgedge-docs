@@ -786,6 +786,7 @@ nav:
     - Development: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgcronmaster'
 
   - pgmq:
+    - v1.13.2: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgmq1132'
     - v1.13.1: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgmq1131'
     - v1.13.0: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgmq1130'
     - v1.12.0: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgmq1120'
@@ -812,6 +813,7 @@ nav:
     - Development: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=systemstatsmaster'
 
   - supautils:
+    - v4.0.1: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=supautils401'
     - v4.0.0: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=supautils400'
     - v3.4.4: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=supautils344'
     - v3.2.2: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=supautils322'
@@ -824,7 +826,7 @@ nav:
     - Development: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgadminmaster'
 
   - PgBouncer:
-    - v1.26: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgbouncer1261'
+    - v1.26: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgbouncer1262'
     - v1.25: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgbouncer125'
     - v1.241: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgbouncer1241'
     - v1.24: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgbouncer124'
@@ -853,10 +855,14 @@ nav:
     - Development: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=pgbackrestmaster'
 
   - CloudNativePG:
+    - v1.31: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=cnpg131'
     - v1.30: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=cnpg130'
     - Development: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=cnpgmaster'
 
   - Barman Cloud Plugin:
+    - v0.16.0: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=barmancloud0160'
+    - v0.15.1: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=barmancloud0151'
+    - v0.14.0: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=barmancloud0140'
     - v0.13.0: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=barmancloud013'
     - v0.12.0: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=barmancloud012'
     - Development: '!import https://github.com/pgEdge/3rd-party-docs.git?branch=barmancloudmaster'
